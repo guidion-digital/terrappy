@@ -3,6 +3,11 @@ name: Tests applies and releases new version
 on:
   workflow_call:
     inputs:
+      tfc_deployer_container_version:
+        description: Version tag for the Terraform Cloud deployer container image
+        required: false
+        type: string
+        default: 0.1.1
       tfc_workspace:
         description: Name of the TFC workspace we're using
         required: false
@@ -60,6 +65,7 @@ jobs:
       actions: read
     uses: ./.github/workflows/tfc-deploy-enterprise.yaml
     with:
+      tfc_deployer_container_version: ${{ inputs.tfc_deployer_container_version }}
       environment_name: ${{ github.ref_name }}
       tfc_workspace: ${{ inputs.tfc_workspace || vars.tfc_workspace }}
       source_dir: ${{ inputs.source_dir || vars.source_dir }}

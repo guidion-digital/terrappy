@@ -2,6 +2,12 @@ name: Tests Terraform code with validate and linting
 
 on:
   workflow_call:
+    inputs:
+      terraform_version:
+        description: Version of Terraform to install
+        required: false
+        type: string
+        default: 1.6.1
     outputs:
       terraform-file-changes-result:
         description: "Output from terraform-file-changes GH Actions"
@@ -31,6 +37,8 @@ jobs:
     needs: terraform-file-changes
     if: ${{ needs.terraform-file-changes.outputs.result == 'true' }}
     uses: ./.github/workflows/tfc-test-validate.yaml
+    with:
+      terraform_version: ${{ inputs.terraform_version }}
     permissions:
       contents: read
       pull-requests: write
@@ -39,6 +47,8 @@ jobs:
     needs: terraform-file-changes
     if: ${{ needs.terraform-file-changes.outputs.result == 'true' }}
     uses: ./.github/workflows/tfc-test-lint.yaml
+    with:
+      terraform_version: ${{ inputs.terraform_version }}
     permissions:
       contents: read
       pull-requests: write
