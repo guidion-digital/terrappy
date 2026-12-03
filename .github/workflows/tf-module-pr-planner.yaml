@@ -44,8 +44,8 @@ jobs:
     outputs:
       result: ${{ steps.terraform-file-changes.outputs.terraform }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
         id: terraform-file-changes
         with:
           filters: |
@@ -75,7 +75,7 @@ jobs:
     container: ghcr.io/guidionops/terraform-cloud-deployer:${{ inputs.tfc_deployer_container_version }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Terraform init
         run: terraform init
       - name: Run terraform plan
